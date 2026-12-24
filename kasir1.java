@@ -30,11 +30,17 @@ public class kasir1 {
             System.out.println("9. Selesai dan Pembayaran");
             System.out.println("[===========================]");
             System.out.println("\t Masukkan Menu");
+            if (!adaAngka(input)) return;
             i.pil = input.nextInt();
             // hanya untuk dapat memilih pilihan 1 - 4
             if (i.pil >= 1 && i.pil <=4) {
                 System.out.println("Masukkan Jumlah Barang Yang Anda BEli");
+                if (!adaAngka(input)) return;
                 i.jumlah = input.nextInt();
+                if (i.jumlah <= 0) {
+                    System.out.println("Jumlah harus positif.");
+                    continue;
+                }
             } else if (i.pil == 9) {
                 // jika selesai pembayaran maka akan keluar
                 break;
@@ -46,7 +52,16 @@ public class kasir1 {
         i.tampilkantotal();
         // tampilkan uang yang akan di bayar
         System.out.print("BAYAR : Rp.");
-        i.bayar= input.nextDouble();
+        while (true) {
+            if (!input.hasNext()) return;
+            if (input.hasNextDouble()) {
+                i.bayar = input.nextDouble();
+                if (Double.isFinite(i.bayar) && i.bayar >= i.total) break;
+            } else {
+                input.next();
+            }
+            System.out.println("Masukkan pembayaran yang cukup.");
+        }
         i.hitungKembalian();
         i.tampilkankembalian();
     }
@@ -98,5 +113,12 @@ public class kasir1 {
     void tampilkankembalian() {
         System.out.println("Kembalian : Rp." + kembalian);
         System.out.println("======[TERIMA KASIH]======");
+    }
+    private static boolean adaAngka(Scanner input) {
+        while (input.hasNext() && !input.hasNextInt()) {
+            input.next();
+            System.out.println("Masukkan bilangan bulat.");
+        }
+        return input.hasNextInt();
     }
 }
